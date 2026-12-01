@@ -1,0 +1,27 @@
+# PhiGPU
+
+**Operation Silicon Independence** | R0.1 development foundation
+
+PhiGPU is an experimental vendor-neutral GPU subsystem intended for future integration with PhiKernel and PhiOS. The goal is independently auditable graphics and compute access, not a claim of compatibility with current GPU drivers or CUDA.
+
+## Current milestone: PGPU-001
+
+A dependency-free, allocation-free, `no_std` Rust library for read-only PCI display-controller discovery. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No hardware access implementation is shipped.
+
+- No unsafe code, MMIO, firmware loading, bus mastering, DMA, clock changes, or execution.
+- Transport errors and malformed IDs fail closed.
+- No imported vendor or PhiKernel implementation code.
+- Linux, Windows and native-kernel integrations are future work; do not install this as a driver.
+
+## Verification
+
+```sh
+cargo test --locked
+cargo check --locked --target x86_64-unknown-none
+```
+
+Host tests exercise synthetic PCI configuration records. They do not demonstrate physical GPU compatibility. The bare-metal target check only demonstrates compilation for that target.
+
+See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md) and [evidence policy](docs/evidence.md).
+
+MIT licensed. Correctness before performance; stock clocks before tuning.
