@@ -4,7 +4,7 @@
 
 PhiGPU is an experimental vendor-neutral GPU subsystem intended for future integration with PhiKernel and PhiOS. The goal is independently auditable graphics and compute access, not a claim of compatibility with current GPU drivers or CUDA.
 
-## Current milestone: PGPU-001
+## Current milestone: PGPU-002
 
 A dependency-free, allocation-free, `no_std` Rust library for read-only PCI display-controller discovery. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No hardware access implementation is shipped.
 
@@ -12,6 +12,8 @@ A dependency-free, allocation-free, `no_std` Rust library for read-only PCI disp
 - Transport errors and malformed IDs fail closed.
 - No imported vendor or PhiKernel implementation code.
 - Linux, Windows and native-kernel integrations are future work; do not install this as a driver.
+
+PGPU-002 adds offline validation of caller-supplied PCI type-0 BAR snapshots: 32/64-bit memory, I/O resource metadata, size and alignment checks, overlap rejection and bounded subranges. This is not MMIO mapping, resource reservation, or driver admission. The host must independently establish resource provenance and freshness.
 
 ## Verification
 

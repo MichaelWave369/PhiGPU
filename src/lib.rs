@@ -4,6 +4,8 @@
 //! Read-only PCI display-controller candidate discovery.
 //! The caller owns the PCI transport; discovery grants no hardware authority.
 
+pub mod bar;
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Bdf {
     segment: u16,
