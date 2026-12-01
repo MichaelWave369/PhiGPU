@@ -2,10 +2,7 @@ use phigpu::memory::{Error, Ledger, Range};
 
 #[test]
 fn rejects_invalid_ledger_parameters() {
-    assert!(matches!(
-        Ledger::<1>::new(0, 16),
-        Err(Error::InvalidDomain)
-    ));
+    assert!(matches!(Ledger::<1>::new(0, 16), Err(Error::InvalidDomain)));
     assert!(matches!(
         Ledger::<0>::new(1, 16),
         Err(Error::InvalidCapacity)
