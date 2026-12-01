@@ -64,7 +64,8 @@ fn requester() -> Bdf {
 fn setup() -> (Device, Rc<RefCell<Witness>>, Handle) {
     let witness = Rc::new(RefCell::new(Witness::default()));
     let ledger = Ledger::new(1, 0x8000).unwrap();
-    let mut device = Controller::new(Mock(witness.clone()), ledger, requester(), aperture()).unwrap();
+    let mut device =
+        Controller::new(Mock(witness.clone()), ledger, requester(), aperture()).unwrap();
     let handle = device.allocate(7, 0x2000, 0x1000).unwrap();
     (device, witness, handle)
 }
@@ -131,11 +132,7 @@ fn wrong_owner_and_stale_handle_never_reach_backend() {
 #[test]
 fn unaligned_and_out_of_allocation_denied() {
     let (mut d, w, h) = setup();
-    for (offset, length, iova) in [
-        (1, 4096, 0x10000),
-        (0, 1, 0x10000),
-        (0, 4096, 0x10001),
-    ] {
+    for (offset, length, iova) in [(1, 4096, 0x10000), (0, 1, 0x10000), (0, 4096, 0x10001)] {
         let mut req = request(h);
         req.offset = offset;
         req.length = length;
