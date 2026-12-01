@@ -1,10 +1,11 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
-//! Read-only PCI display-controller candidate discovery.
+//! GPU candidate discovery and offline resource bookkeeping.
 //! The caller owns the PCI transport; discovery grants no hardware authority.
 
 pub mod bar;
+pub mod memory;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Bdf {
