@@ -138,7 +138,9 @@ pub fn validate(
         }
         for (previous, entry) in resources.iter().enumerate().take(i) {
             if let Some(other) = entry {
-                if space.is_io() == other.space.is_io() && base <= other.last() && other.base <= last
+                if space.is_io() == other.space.is_io()
+                    && base <= other.last()
+                    && other.base <= last
                 {
                     return Err(BarError::Overlap(previous, i));
                 }
