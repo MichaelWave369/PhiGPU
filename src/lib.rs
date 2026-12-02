@@ -6,6 +6,7 @@
 
 pub mod bar;
 pub mod dma;
+pub mod firmware;
 pub mod memory;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
