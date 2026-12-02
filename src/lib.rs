@@ -5,6 +5,7 @@
 //! The caller owns the PCI transport; discovery grants no hardware authority.
 
 pub mod bar;
+pub mod dma;
 pub mod memory;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
