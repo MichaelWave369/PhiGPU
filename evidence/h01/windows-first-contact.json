@@ -1,0 +1,71 @@
+{
+  "schema": "phigpu.h01-transcript-observation.v1",
+  "status": "REVIEW_PENDING",
+  "capture_date_claimed": "2026-12-01",
+  "source": "operator-supplied console transcript",
+  "claimed_environment": "physical",
+  "claimed_revision": "674f229edc7acfd5da130cf873d58b85609ce9dd",
+  "clean_worktree_reported": true,
+  "collector_invocations_reported": 2,
+  "matching_observations": true,
+  "observation": {
+    "schema": "phigpu.windows-pci-inventory.v1",
+    "source": "windows-pnp-display",
+    "hardware_verified": false,
+    "segment_known": false,
+    "display_candidate_count": 2,
+    "display_candidates": [
+      {
+        "vendor": "0x8086",
+        "device": "0x7d67",
+        "subsystem": "0x7d671849",
+        "revision": "0x06",
+        "segment": null,
+        "bus": 0,
+        "slot": 2,
+        "function": 0
+      },
+      {
+        "vendor": "0x10de",
+        "device": "0x2f04",
+        "subsystem": "0x176419da",
+        "revision": "0xa1",
+        "segment": null,
+        "bus": 2,
+        "slot": 0,
+        "function": 0
+      }
+    ]
+  },
+  "environment": {
+    "os_version": "10.0.26200.0",
+    "powershell_version": "5.1.26100.9818"
+  },
+  "corroboration": {
+    "nvidia_smi": {
+      "name": "NVIDIA GeForce RTX 5070",
+      "pci_bus_id": "00000000:02:00.0",
+      "pci_device_id": "0x2F0410DE",
+      "pci_sub_device_id": "0x176419DA",
+      "driver_version": "610.88"
+    },
+    "windows_video_controller": [
+      {
+        "name": "Intel(R) Graphics",
+        "driver_version": "32.0.101.5869"
+      },
+      {
+        "name": "NVIDIA GeForce RTX 5070",
+        "driver_version": "32.0.16.1088"
+      },
+      {
+        "name": "Virtual Desktop Monitor",
+        "driver_version": "13.50.53.699"
+      }
+    ]
+  },
+  "original_capture_sha256": null,
+  "independent_reviewer": null,
+  "hardware_verified": false,
+  "h02_admitted": false
+}
