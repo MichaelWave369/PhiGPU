@@ -4,7 +4,7 @@
 
 PhiGPU is an experimental vendor-neutral GPU subsystem intended for future integration with PhiKernel and PhiOS. The goal is independently auditable graphics and compute access, not a claim of compatibility with current GPU drivers or CUDA.
 
-## Current milestone: PGPU-005
+## Current milestone: PGPU-006
 
 A dependency-free, allocation-free, `no_std` Rust library for read-only PCI display-controller discovery. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No hardware access implementation is shipped.
 
@@ -21,6 +21,8 @@ PGPU-004 adds a synthetic DMA mapping lifecycle: page-aligned, owner-checked ran
 
 PGPU-005 adds offline firmware admission against an externally authenticated catalog pin: exact vendor, device and revision, pinned version and size, minimum-version policy and SHA-256 digest comparison through a trusted host adapter. No cryptographic implementation, real catalog, firmware blob, signature validation, persistent rollback counter or physical loading is included. Mock digest tests demonstrate policy behavior only.
 
+PGPU-006 adds a bounded synthetic FIFO command scheduler with unique lifetime tickets, owner-checked completion collection, absolute deadlines, deterministic ordering, fault quarantine and explicit model recovery. Work identifiers are opaque integers, not native GPU commands. No hardware execution, resource pinning or preemption is implemented.
+
 ## Verification
 
 ```sh
@@ -28,7 +30,7 @@ cargo test --locked
 cargo check --locked --target x86_64-unknown-none
 ```
 
-Host tests exercise synthetic PCI records, memory bookkeeping, DMA lifecycle transitions and firmware admission policy. They do not demonstrate physical GPU compatibility. The bare-metal target check only demonstrates compilation for that target.
+Host tests exercise synthetic PCI records, memory bookkeeping, DMA lifecycle transitions, firmware admission policy and command scheduling. They do not demonstrate physical GPU compatibility. The bare-metal target check only demonstrates compilation for that target.
 
 See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md) and [evidence policy](docs/evidence.md).
 
