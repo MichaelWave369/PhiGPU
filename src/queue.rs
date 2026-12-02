@@ -210,6 +210,11 @@ impl<const N: usize> Queue<N> {
         Ok(outcome)
     }
 
+    /// Includes queued, running and uncollected finished records.
+    pub fn outstanding(&self) -> usize {
+        self.entries.iter().flatten().count()
+    }
+
     pub fn is_quarantined(&self) -> bool {
         self.quarantined
     }

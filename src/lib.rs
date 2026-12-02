@@ -8,6 +8,7 @@ pub mod bar;
 pub mod compute;
 pub mod dma;
 pub mod firmware;
+pub mod fleet;
 pub mod graphics;
 pub mod memory;
 pub mod queue;
