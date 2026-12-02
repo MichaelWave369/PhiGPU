@@ -15,3 +15,5 @@ R0.1 is not an installable driver. All nine phases represent software contracts 
 | H09 | Physical multi-device isolation, accounting and independent fault recovery |
 
 Choose a documented, recoverable target after inventory; RTX 3060 and RTX 5070 are candidates only. Do not replace a daily-use display driver. Preserve existing drivers and establish a recovery path. No proprietary PhiKernel code or firmware redistribution without approval. Each gate requires separate exact-revision evidence, and no later gate can inherit an earlier mock result as hardware proof.
+
+H01 implementation has begun with a Linux read-only identity collector and fixture tests. See [H01 procedure](h01-inventory.md). Physical witness remains pending; H02 is not admitted.
