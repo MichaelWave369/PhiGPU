@@ -204,7 +204,10 @@ impl<const D: usize, const Q: usize> Fleet<D, Q> {
 
     /// Synthetic reset acknowledgement for one device only.
     pub fn recover(&mut self, index: usize) -> Result<(), Error> {
-        self.device_mut(index)?.queue.recover().map_err(Error::Queue)
+        self.device_mut(index)?
+            .queue
+            .recover()
+            .map_err(Error::Queue)
     }
 
     pub fn accounting(&self, index: usize) -> Result<Accounting, Error> {
