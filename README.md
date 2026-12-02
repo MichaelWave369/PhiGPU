@@ -1,17 +1,17 @@
 # PhiGPU
 
-**Operation Silicon Independence** | R0.1 development foundation
+**Operation Silicon Independence** | R0.1 software checkpoint | R0.2 H01 in development
 
 PhiGPU is an experimental vendor-neutral GPU subsystem intended for future integration with PhiKernel and PhiOS. The goal is independently auditable graphics and compute access, not a claim of compatibility with current GPU drivers or CUDA.
 
-## Current milestone: PGPU-009
+## Current milestone: H01 read-only inventory
 
-A dependency-free, allocation-free, `no_std` Rust library for GPU subsystem models and CPU compute and graphics references. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No hardware access implementation is shipped.
+A dependency-free, allocation-free, `no_std` Rust library for GPU subsystem models and CPU compute and graphics references. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No device control implementation is shipped. The H01 Linux inventory tool reads kernel-exported PCI identity metadata only.
 
 - No unsafe code, MMIO, firmware loading, bus mastering, DMA, clock changes, or hardware execution.
 - Transport errors and malformed IDs fail closed.
 - No imported vendor or PhiKernel implementation code.
-- Linux, Windows and native-kernel integrations are future work; do not install this as a driver.
+- Linux read-only inventory is available; Windows and native-kernel integrations are future work. Do not install this as a driver.
 
 PGPU-002 adds offline validation of caller-supplied PCI type-0 BAR snapshots: 32/64-bit memory, I/O resource metadata, size and alignment checks, overlap rejection and bounded subranges. This is not MMIO mapping, resource reservation, or driver admission. The host must independently establish resource provenance and freshness.
 
@@ -29,14 +29,25 @@ PGPU-008 adds a bounded CPU software framebuffer over caller-owned bytes, RGBA8/
 
 PGPU-009 adds logical multi-device orchestration: distinct requester and queue-domain metadata, capability and work-limit filtering, deterministic least-outstanding selection, per-device record accounting, fault/timeout quarantine, and explicit per-device recovery without automatic replay. It reuses the PGPU-006 queue. The nine R0.1 software foundations are now represented; hardware acceptance remains separate. No physical multi-GPU execution, peer DMA or real device isolation is included.
 
+## R0.2 H01: PCI identity inventory
+
+On an isolated Linux test host, from the repository root, run:
+
+```sh
+python3 scripts/pci_inventory.py
+```
+
+The tool reads only kernel-exported identity attributes, compares two snapshots, and emits JSON containing display-class candidates. No configuration-space writes, raw config reads, driver binding changes, or device initialization. The output is an observation, not verified physical evidence. See [H01 procedure](docs/h01-inventory.md) and [R0.1 checkpoint](docs/r01-checkpoint.md).
+
 ## Verification
 
 ```sh
+python3 -m unittest discover -s tests -p 'test_pci_inventory.py' -v
 cargo test --locked
 cargo check --locked --target x86_64-unknown-none
 ```
 
-Host tests exercise synthetic PCI records, memory bookkeeping, DMA lifecycle transitions, firmware admission policy, command scheduling exact CPU reference arithmetic, software rendering and logical fleet orchestration. They do not demonstrate physical GPU compatibility. The bare-metal target check only demonstrates compilation for that target.
+Host tests exercise synthetic PCI records, memory bookkeeping, DMA lifecycle transitions, firmware admission policy, command scheduling, exact CPU reference arithmetic, software rendering and logical fleet orchestration. They do not demonstrate physical GPU compatibility. The bare-metal target check only demonstrates compilation for that target.
 
 See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md) and [evidence policy](docs/evidence.md).
 
