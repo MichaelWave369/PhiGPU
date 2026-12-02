@@ -4,11 +4,11 @@
 
 PhiGPU is an experimental vendor-neutral GPU subsystem intended for future integration with PhiKernel and PhiOS. The goal is independently auditable graphics and compute access, not a claim of compatibility with current GPU drivers or CUDA.
 
-## Current milestone: PGPU-006
+## Current milestone: PGPU-007
 
-A dependency-free, allocation-free, `no_std` Rust library for read-only PCI display-controller discovery. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No hardware access implementation is shipped.
+A dependency-free, allocation-free, `no_std` Rust library for GPU subsystem models and CPU reference arithmetic. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No hardware access implementation is shipped.
 
-- No unsafe code, MMIO, firmware loading, bus mastering, DMA, clock changes, or execution.
+- No unsafe code, MMIO, firmware loading, bus mastering, DMA, clock changes, or hardware execution.
 - Transport errors and malformed IDs fail closed.
 - No imported vendor or PhiKernel implementation code.
 - Linux, Windows and native-kernel integrations are future work; do not install this as a driver.
@@ -23,6 +23,8 @@ PGPU-005 adds offline firmware admission against an externally authenticated cat
 
 PGPU-006 adds a bounded synthetic FIFO command scheduler with unique lifetime tickets, owner-checked completion collection, absolute deadlines, deterministic ordering, fault quarantine and explicit model recovery. Work identifiers are opaque integers, not native GPU commands. No hardware execution, resource pinning or preemption is implemented.
 
+PGPU-007 adds actual CPU reference arithmetic: vector addition, scalar multiplication, dot products and row-major matrix multiplication with i32 inputs, exact widened accumulation, checked i64 outputs, a fixed operation budget and unchanged output on validation/overflow errors. A synthetic scheduler witness demonstrates dispatch and completion; no GPU instructions or physical compute are enabled.
+
 ## Verification
 
 ```sh
@@ -30,7 +32,7 @@ cargo test --locked
 cargo check --locked --target x86_64-unknown-none
 ```
 
-Host tests exercise synthetic PCI records, memory bookkeeping, DMA lifecycle transitions, firmware admission policy and command scheduling. They do not demonstrate physical GPU compatibility. The bare-metal target check only demonstrates compilation for that target.
+Host tests exercise synthetic PCI records, memory bookkeeping, DMA lifecycle transitions, firmware admission policy, command scheduling and exact CPU reference arithmetic. They do not demonstrate physical GPU compatibility. The bare-metal target check only demonstrates compilation for that target.
 
 See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md) and [evidence policy](docs/evidence.md).
 
