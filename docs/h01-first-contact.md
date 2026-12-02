@@ -11,13 +11,17 @@ Both collector reports leave PCI segment unknown. NVIDIA-SMI separately reports 
 
 Windows CIM reports Intel(R) Graphics, NVIDIA GeForce RTX 5070 and Virtual Desktop Monitor. CIM names and driver versions corroborate presence, not Intel PCI identity or revision. The virtual monitor is not present in the collector's PCI candidate list. No inference of actual PCI segment for Intel is made.
 
-Operator reports Windows version 10.0.26200.0, PowerShell 5.1.26100.9818 and empty git status --porcelain output. A subsequent operator console transcript reports both original-file captures passed the exit-code checks and both Get-FileHash SHA256 results were `47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38`. Original file bytes have not been supplied; the reported hashes have not been independently recomputed. No independent reviewer has attested physical provenance or isolation of the test host. The JSON is a normalized transcription, NOT output of h01_evidence.py and NOT a byte-for-byte capture. Original capture hashes must not be fabricated.
+Operator reports Windows version 10.0.26200.0, PowerShell 5.1.26100.9818 and empty git status --porcelain output. A subsequent operator console transcript reports both original-file captures passed the exit-code checks and both Get-FileHash SHA256 results were `47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38`. Both original files were supplied and independently rechecked. Each is 2,528 bytes, UTF-16 LE with BOM and CRLF; they are byte-identical and independently recomputed SHA-256 matches the reported digest. The H01-C validator was executed successfully against both original files using a local source copy whose Git blob hash (279af31d2383dc43eb3078e70479783e67ac5abc; 5,673 bytes) matches the pinned repository tree. See [actual intake output](../evidence/h01/windows-first-contact-intake.json). The originals remain off-repository. No independent reviewer has attested physical provenance or isolation of the test host. The JSON is a normalized transcription, NOT output of h01_evidence.py and NOT a byte-for-byte capture. Original capture hashes must not be fabricated.
 
 ## Remaining acceptance gates
 
-- Two separate capture files, successful exit checks and matching SHA-256 digests are operator-reported. Obtain original bytes, independently recompute hashes and run H01-C intake.
+- Original byte comparison, independent hash recomputation and pinned H01-C intake are complete. Successful exit checks remain operator-reported. Retain originals for review.
 - Confirm physical host provenance, isolation appropriate to H01, exact revision and independent review; record any coverage limits.
 - Confirm Intel identity and revisions using an independent read-only source if those fields are included in accepted scope.
 - Record explicit scoped review decision; no automatic H02 admission.
 
 No host identifiers, serials or instance IDs are retained. No device control, firmware loading, BAR access, or driver modification is authorized. H01 remains REVIEW_PENDING and H02 remains gated.
+
+## Reconciliation
+
+PR #13 merged at 519d6d0f5cfe88e594c68c144158c7efdcccd3f4 from head 2d3d6d3e672fe49e7bcdf45c0837c1b5ed439312; exact-head CI run 46814978821 passed. That merged tree contained only the earlier transcript record, so this follow-up records the newly repeated local validation. No physical provenance or admission is inferred from the file checks.
