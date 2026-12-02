@@ -6,12 +6,12 @@ PhiGPU is an experimental vendor-neutral GPU subsystem intended for future integ
 
 ## Current milestone: H01 read-only inventory
 
-A dependency-free, allocation-free, `no_std` Rust library for GPU subsystem models and CPU compute and graphics references. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No device control implementation is shipped. The H01 Linux inventory tool reads kernel-exported PCI identity metadata only.
+A dependency-free, allocation-free, `no_std` Rust library for GPU subsystem models and CPU compute and graphics references. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No device control implementation is shipped. H01 collectors read OS-exported PCI identity metadata only.
 
 - No unsafe code, MMIO, firmware loading, bus mastering, DMA, clock changes, or hardware execution.
 - Transport errors and malformed IDs fail closed.
 - No imported vendor or PhiKernel implementation code.
-- Linux read-only inventory is available; Windows and native-kernel integrations are future work. Do not install this as a driver.
+- Linux and Windows read-only inventory collectors are provided; native-kernel integration is future work. Do not install this as a driver.
 
 PGPU-002 adds offline validation of caller-supplied PCI type-0 BAR snapshots: 32/64-bit memory, I/O resource metadata, size and alignment checks, overlap rejection and bounded subranges. This is not MMIO mapping, resource reservation, or driver admission. The host must independently establish resource provenance and freshness.
 
@@ -38,6 +38,14 @@ python3 scripts/pci_inventory.py
 ```
 
 The tool reads only kernel-exported identity attributes, compares two snapshots, and emits JSON containing display-class candidates. No configuration-space writes, raw config reads, driver binding changes, or device initialization. The output is an observation, not verified physical evidence. See [H01 procedure](docs/h01-inventory.md) and [R0.1 checkpoint](docs/r01-checkpoint.md).
+
+On an isolated Windows test host, run from Windows PowerShell 5.1 at the repository root:
+
+```powershell
+powershell.exe -NoProfile -File .\scripts\windows_pci_inventory.ps1
+```
+
+The Windows collector reports present PCI-enumerated Display-class devices using PnP identity and bus/address properties. PCI segment is unknown, full instance IDs are never exported, and results are not physical verification. See [Windows procedure](docs/h01-windows-inventory.md).
 
 ## Verification
 
