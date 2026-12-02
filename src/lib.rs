@@ -8,6 +8,7 @@ pub mod bar;
 pub mod dma;
 pub mod firmware;
 pub mod memory;
+pub mod queue;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct Bdf {
