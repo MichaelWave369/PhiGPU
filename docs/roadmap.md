@@ -13,3 +13,7 @@
 | PGPU-009 | Multi-GPU orchestration | Per-device isolation and deterministic workload accounting |
 
 No phase inherits physical validation from another platform. RTX 3060 and RTX 5070 are possible future test targets, not supported devices. Native PhiKernel integration is gated on a separately reviewed adapter and verified resource ownership. Public documentation and tests must distinguish mock, emulated and physical evidence.
+
+## Foundation versus hardware acceptance
+
+R0.1 implements software models and CPU reference operations for the nine phases. The exit evidence above remains the broader hardware goal; mock and host tests do not satisfy physical acceptance. See [R0.2 hardware gates](r02-hardware-gates.md) for the proposed next cycle.

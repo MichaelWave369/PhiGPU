@@ -4,7 +4,7 @@
 
 PhiGPU is an experimental vendor-neutral GPU subsystem intended for future integration with PhiKernel and PhiOS. The goal is independently auditable graphics and compute access, not a claim of compatibility with current GPU drivers or CUDA.
 
-## Current milestone: PGPU-008
+## Current milestone: PGPU-009
 
 A dependency-free, allocation-free, `no_std` Rust library for GPU subsystem models and CPU compute and graphics references. It accepts a caller-supplied PCI configuration reader and classifies NVIDIA, AMD, Intel and other display-class devices. A candidate is not proof of a GPU or support for it. No hardware access implementation is shipped.
 
@@ -27,6 +27,8 @@ PGPU-007 adds actual CPU reference arithmetic: vector addition, scalar multiplic
 
 PGPU-008 adds a bounded CPU software framebuffer over caller-owned bytes, RGBA8/BGRA8 channel ordering, checked dimensions and stride, pixel reads, clear and rectangle fill, and cross-surface copying with format conversion. Invalid operations leave output unchanged; row padding is preserved. The reference has a 16 MiB surface limit, strict rectangle bounds and overwrite semantics, not blending. No scanout, display mode setting, GPU acceleration or physical framebuffer mapping is included.
 
+PGPU-009 adds logical multi-device orchestration: distinct requester and queue-domain metadata, capability and work-limit filtering, deterministic least-outstanding selection, per-device record accounting, fault/timeout quarantine, and explicit per-device recovery without automatic replay. It reuses the PGPU-006 queue. The nine R0.1 software foundations are now represented; hardware acceptance remains separate. No physical multi-GPU execution, peer DMA or real device isolation is included.
+
 ## Verification
 
 ```sh
@@ -34,7 +36,7 @@ cargo test --locked
 cargo check --locked --target x86_64-unknown-none
 ```
 
-Host tests exercise synthetic PCI records, memory bookkeeping, DMA lifecycle transitions, firmware admission policy, command scheduling and exact CPU reference arithmetic and software rendering. They do not demonstrate physical GPU compatibility. The bare-metal target check only demonstrates compilation for that target.
+Host tests exercise synthetic PCI records, memory bookkeeping, DMA lifecycle transitions, firmware admission policy, command scheduling exact CPU reference arithmetic, software rendering and logical fleet orchestration. They do not demonstrate physical GPU compatibility. The bare-metal target check only demonstrates compilation for that target.
 
 See [architecture](docs/architecture.md), [roadmap](docs/roadmap.md) and [evidence policy](docs/evidence.md).
 
