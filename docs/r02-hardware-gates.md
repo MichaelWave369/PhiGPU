@@ -23,3 +23,5 @@ H01-B extends identity observation to Windows PnP; see [Windows procedure](h01-w
 H01-C adds offline evidence intake, not physical acceptance. See [review procedure](h01-evidence-intake.md). H02 remains gated.
 
 H01-D: first Windows operator-reported live observations are documented in [First Contact](h01-first-contact.md). NVIDIA identity/location corroboration is recorded; matching original capture hashes and successful exit checks are operator-reported; original-byte verification and independent review remain pending. H02 remains gated.
+
+H01-D original capture bytes have now been independently compared and hashed; the pinned H01-C validator passed and emitted REVIEW_PENDING. This verifies report integrity and schema, not physical provenance, capture independence or hardware admission. H02 remains gated.

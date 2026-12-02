@@ -1,0 +1,41 @@
+{
+  "capture_sha256": [
+    "47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38",
+    "47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38"
+  ],
+  "claimed_environment": "physical",
+  "claimed_revision": "674f229edc7acfd5da130cf873d58b85609ce9dd",
+  "h02_admitted": false,
+  "hardware_verified": false,
+  "observation": {
+    "display_candidate_count": 2,
+    "display_candidates": [
+      {
+        "bus": 0,
+        "device": "0x7d67",
+        "function": 0,
+        "revision": "0x06",
+        "segment": null,
+        "slot": 2,
+        "subsystem": "0x7d671849",
+        "vendor": "0x8086"
+      },
+      {
+        "bus": 2,
+        "device": "0x2f04",
+        "function": 0,
+        "revision": "0xa1",
+        "segment": null,
+        "slot": 0,
+        "subsystem": "0x176419da",
+        "vendor": "0x10de"
+      }
+    ],
+    "hardware_verified": false,
+    "schema": "phigpu.windows-pci-inventory.v1",
+    "segment_known": false,
+    "source": "windows-pnp-display"
+  },
+  "schema": "phigpu.h01-review-intake.v1",
+  "status": "REVIEW_PENDING"
+}
