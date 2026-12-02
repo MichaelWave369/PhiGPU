@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2021"
 rust-version = "1.85"
 license = "MIT"
-description = "Experimental GPU subsystem models and CPU reference arithmetic"
+description = "Experimental GPU subsystem models and CPU compute and graphics references"
 
 [lib]
 path = "src/lib.rs"
