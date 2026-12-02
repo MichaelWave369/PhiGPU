@@ -19,3 +19,5 @@ Choose a documented, recoverable target after inventory; RTX 3060 and RTX 5070 a
 H01 implementation has begun with a Linux read-only identity collector and fixture tests. See [H01 procedure](h01-inventory.md). Physical witness remains pending; H02 is not admitted.
 
 H01-B extends identity observation to Windows PnP; see [Windows procedure](h01-windows-inventory.md). Physical acceptance remains pending.
+
+H01-C adds offline evidence intake, not physical acceptance. See [review procedure](h01-evidence-intake.md). H02 remains gated.

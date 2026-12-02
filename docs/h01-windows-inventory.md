@@ -20,3 +20,5 @@ References:
 - https://learn.microsoft.com/en-us/windows-hardware/drivers/pci/obtaining-pci-segment-values
 
 CI exercises fixtures only, not live PnP collection. No configuration-space access, driver changes, firmware loading or device admission. H02 remains gated on independent physical evidence and review.
+
+Windows fixture CI passed at PR #11 head f6de98376650c2445b8c7e1aa1f16e6075f53e36 (run 46810365696). Live collection remains unverified. See [H01-C](h01-evidence-intake.md) for intake.

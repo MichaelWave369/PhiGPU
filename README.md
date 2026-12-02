@@ -47,10 +47,14 @@ powershell.exe -NoProfile -File .\scripts\windows_pci_inventory.ps1
 
 The Windows collector reports present PCI-enumerated Display-class devices using PnP identity and bus/address properties. PCI segment is unknown, full instance IDs are never exported, and results are not physical verification. See [Windows procedure](docs/h01-windows-inventory.md).
 
+## H01-C: Evidence intake
+
+Two independently collected JSON reports may be checked offline with the standard-library Python intake tool. It checks schema, identity fields, repeatability, input limits and capture hashes; output is always REVIEW_PENDING. It never grants hardware admission. See [evidence intake procedure](docs/h01-evidence-intake.md).
+
 ## Verification
 
 ```sh
-python3 -m unittest discover -s tests -p 'test_pci_inventory.py' -v
+python3 -m unittest discover -s tests -p 'test_*.py' -v
 cargo test --locked
 cargo check --locked --target x86_64-unknown-none
 ```
