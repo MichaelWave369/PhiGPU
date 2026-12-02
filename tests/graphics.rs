@@ -165,7 +165,13 @@ fn invalid_copy_is_atomic() {
     for (region, point) in [
         (rect(1, 1, 2, 1), Point { x: 0, y: 0 }),
         (rect(0, 0, 2, 2), Point { x: 1, y: 0 }),
-        (rect(0, 0, 1, 1), Point { x: usize::MAX, y: 0 }),
+        (
+            rect(0, 0, 1, 1),
+            Point {
+                x: usize::MAX,
+                y: 0,
+            },
+        ),
     ] {
         assert_eq!(dst.copy_from(&src, region, point), Err(Error::OutOfBounds));
     }
