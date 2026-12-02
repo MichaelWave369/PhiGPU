@@ -11,11 +11,11 @@ Both collector reports leave PCI segment unknown. NVIDIA-SMI separately reports 
 
 Windows CIM reports Intel(R) Graphics, NVIDIA GeForce RTX 5070 and Virtual Desktop Monitor. CIM names and driver versions corroborate presence, not Intel PCI identity or revision. The virtual monitor is not present in the collector's PCI candidate list. No inference of actual PCI segment for Intel is made.
 
-Operator reports Windows version 10.0.26200.0, PowerShell 5.1.26100.9818 and empty git status --porcelain output. No original capture files or exit-code records supplied. No independent reviewer has attested physical provenance or isolation of the test host. The JSON is a normalized transcription, NOT output of h01_evidence.py and NOT a byte-for-byte capture. Original capture hashes must not be fabricated.
+Operator reports Windows version 10.0.26200.0, PowerShell 5.1.26100.9818 and empty git status --porcelain output. A subsequent operator console transcript reports both original-file captures passed the exit-code checks and both Get-FileHash SHA256 results were `47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38`. Original file bytes have not been supplied; the reported hashes have not been independently recomputed. No independent reviewer has attested physical provenance or isolation of the test host. The JSON is a normalized transcription, NOT output of h01_evidence.py and NOT a byte-for-byte capture. Original capture hashes must not be fabricated.
 
 ## Remaining acceptance gates
 
-- Collect two separate original report files, check exit status, preserve exact bytes and run H01-C intake.
+- Two separate capture files, successful exit checks and matching SHA-256 digests are operator-reported. Obtain original bytes, independently recompute hashes and run H01-C intake.
 - Confirm physical host provenance, isolation appropriate to H01, exact revision and independent review; record any coverage limits.
 - Confirm Intel identity and revisions using an independent read-only source if those fields are included in accepted scope.
 - Record explicit scoped review decision; no automatic H02 admission.

@@ -67,5 +67,12 @@
   "original_capture_sha256": null,
   "independent_reviewer": null,
   "hardware_verified": false,
-  "h02_admitted": false
+  "h02_admitted": false,
+  "reported_original_capture_sha256": [
+    "47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38",
+    "47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38"
+  ],
+  "capture_exit_checks_reported_passed": true,
+  "original_capture_bytes_received": false,
+  "original_capture_hashes_independently_recomputed": false
 }
