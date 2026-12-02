@@ -26,7 +26,7 @@ function Convert-PhiPciRecord {
     }
     $bus = [long]$Record.Bus
     $address = [long]$Record.Address
-    if ($bus -lt 0 -or $bus -gt 255 -or $address -lt 0 -or $address -gt 0xffffffffL) {
+    if ($bus -lt 0 -or $bus -gt 255 -or $address -lt 0 -or $address -gt 4294967295) {
         throw 'Unsupported PCI bus or address'
     }
     $slot = $address -shr 16
