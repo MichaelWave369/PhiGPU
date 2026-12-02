@@ -64,7 +64,10 @@
       }
     ]
   },
-  "original_capture_sha256": null,
+  "original_capture_sha256": [
+    "47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38",
+    "47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38"
+  ],
   "independent_reviewer": null,
   "hardware_verified": false,
   "h02_admitted": false,
@@ -73,6 +76,18 @@
     "47992a753468ef929e4db2a9b13b7a5e67eced12f54fc78a64c22d5d4623bb38"
   ],
   "capture_exit_checks_reported_passed": true,
-  "original_capture_bytes_received": false,
-  "original_capture_hashes_independently_recomputed": false
+  "original_capture_bytes_received": true,
+  "original_capture_hashes_independently_recomputed": true,
+  "original_capture_byte_lengths": [
+    2528,
+    2528
+  ],
+  "original_capture_bytes_equal": true,
+  "intake_validation": {
+    "status": "REVIEW_PENDING",
+    "validator_revision": "674f229edc7acfd5da130cf873d58b85609ce9dd",
+    "validator_git_blob": "279af31d2383dc43eb3078e70479783e67ac5abc",
+    "result": "PASS",
+    "scope": "uploaded original bytes; operator-claimed physical environment and revision"
+  }
 }
